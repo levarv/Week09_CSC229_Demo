@@ -1,22 +1,22 @@
 import java.util.Iterator;
 import java.util.LinkedList;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
-        /*
-        System.out.println(FibClass.fibRec(9));
-        System.out.println(Homework09.recursiveSum(5));
-        System.out.println(Homework09.divisorCount(6));
-        inkedList<Integer> list = Homework09.divisorList(6);
-        Iterator<Integer> iterator = list.iterator();
-        iterator.forEachRemaining(System.out::println);
-        */
+        //m = 100, n = sensible start value = 100
+        HW9process(100,100);
 
-
-        Homework09ProblemMethod(100,50);
-
+        //73,920 is the first with 112 divisors
     }
-    public static void Homework09ProblemMethod(int m, int n) {
+
+    /**
+     * homework09ProblemMethod</p>
+     * recursively finds the next triangle number and</br>
+     * checks if its number of divisors supersedes 'm'
+     * @param m the target divisor count
+     * @param n the starting natural number from which the triangle number is derived
+     */
+    public static void HW9process(int m, int n) {
         int sum = Homework09.recursiveSum(n);
         int divisorCount = Homework09.divisorCount(sum);
 
@@ -30,7 +30,7 @@ public class main {
                 System.out.print(iterator.next() + "  ");
         }
         else {
-            Homework09ProblemMethod(m,n + 1);
+            HW9process(m,n + 1);
         }
     }
 }
