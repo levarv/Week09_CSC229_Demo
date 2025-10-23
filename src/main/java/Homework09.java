@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
+import java.util.LinkedList;
+
 /**
  *
  * @author MoaathAlrajab
@@ -29,6 +31,27 @@ We can see that 28 is the first triangle number to have over five divisors.
 What is the value of the first triangle number to have over one hundred divisors?
     
     */
-    
-    
+
+    public static int recursiveSum(int n) {
+        if(n == 0)
+            return 0;
+        else
+            return n + recursiveSum(n - 1);
+    }
+
+    public static LinkedList<Integer> divisorList(int n) {
+        LinkedList<Integer> list = new LinkedList<Integer>();
+        for (int i = 1; i <= n; ++i) {
+            if (n % i == 0) {
+                list.add(i);
+            }
+        }
+        return list;
+    }
+
+    public static int divisorCount(int n) {
+        LinkedList<Integer> list = divisorList(n);
+        return list.size();
+    }
 }
+
